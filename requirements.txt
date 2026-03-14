@@ -1,0 +1,33 @@
+# Core dependencies for the Raspberry Pi Voice Assistant
+# Install with: pip install -r requirements.txt
+
+# Audio capture
+sounddevice>=0.4.6
+
+# webrtcvad requires pkg_resources, which setuptools 75+ removed from its top-level.
+# Pin below 75 to keep pkg_resources importable on Python 3.12+/3.13.
+setuptools>=68.0,<75
+
+# Voice Activity Detection — tells us when the user is speaking
+webrtcvad>=2.0.10
+
+# Speech-to-Text (local Whisper inference, optimised for CPU/RPi)
+faster-whisper>=1.0.0
+
+# Numeric processing (required by faster-whisper audio conversion)
+numpy>=1.24.0
+
+# Anthropic Claude LLM client (streaming)
+anthropic>=0.40.0
+
+# Neural TTS (optional, backend="piper") — natural sounding voices, fully offline
+# Voice models: https://github.com/rhasspy/piper/blob/master/VOICES.md
+piper-tts>=1.2.0
+pathvalidate>=3.0.0  # undeclared dep of piper-tts
+
+# Wakeword detection — say "Hey Jarvis" to activate (optional, --wakeword flag)
+# Bundled models: hey_jarvis, alexa, hey_mycroft, hey_marvin, timer, weather
+openwakeword>=0.4.0
+
+# Test dependencies
+pytest>=7.0.0
